@@ -23,23 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 首次运行时把生成器源码（_src）引入仓库；之后源码已在仓库内，这一步自动跳过
       - name: Bootstrap generator sources
         run: |
           if [ ! -f _src/build.py ]; then
             curl -sL -o /tmp/src.zip "https://aka.doubaocdn.com/s/eLtbFz0lrS"
             python3 -c "import zipfile;zipfile.ZipFile('/tmp/src.zip').extractall('.')"
-          fi
-
-      - name: Commit sources and image cache into the repo
-        continue-on-error: true
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "chore: cache generator sources and image assets"
-            git push
           fi
 
       - uses: actions/setup-python@v5
@@ -54,6 +42,25 @@ jobs:
 
       - name: Build site
         run: python _src/build.py B
+
+      - name: Write build report
+        run: |
+          echo "site=ysd.nhpwr.com" > _src/build-report.txt
+          echo "pages=$(find _src/dist-ysd -name index.html | wc -l)" >> _src/build-report.txt
+          echo "bytes=$(du -sh _src/dist-ysd | cut -f1)" >> _src/build-report.txt
+          echo "built_at=$(date -u +%FT%TZ)" >> _src/build-report.txt
+          cat _src/build-report.txt
+
+      - name: Commit sources, images and build report
+        continue-on-error: true
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A _src/build-report.txt _src/site/assets/img
+            git commit -m "chore: cache sources, images and build report" || true
+            git push || true
+          fi
 
       - name: Push new URLs to IndexNow
         continue-on-error: true
