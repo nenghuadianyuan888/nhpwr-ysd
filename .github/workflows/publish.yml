@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # 每天 22:10 UTC = 次日 06:10 北京时间：自动放出当天 10 篇新文章并重新发布
+    # 每天 22:10 UTC = 次日 06:10 北京时间：自动放出当天 10 篇新文章、重新构建、提交当天新 URL
     - cron: "10 22 * * *"
   workflow_dispatch:
 
@@ -22,6 +22,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # 首次运行时尝试自动开启 Pages（Source: GitHub Actions）；已开启或无权限时不影响后续构建
+      - name: Enable GitHub Pages
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       # 首次运行时把生成器源码（_src）引入仓库；之后源码已在仓库内，这一步自动跳过
       - name: Bootstrap generator sources
@@ -41,6 +48,8 @@ jobs:
       - name: Fetch product images
         run: python _src/tools_fetch_images.py
 
+      # 文章生成：_src/tools_make_drafts.py 按日期确定性产出 180 天×10 篇，
+      # build.py 只放出发布日期 <= 今天的条目，所以每天自然新增 10 篇进 /news/
       - name: Build site
         run: python _src/build.py B
 
@@ -51,6 +60,7 @@ jobs:
         run: |
           echo "site=ysd.nhpwr.com" > _src/build-report.txt
           echo "pages=$(find _src/dist-ysd -name index.html | wc -l)" >> _src/build-report.txt
+          echo "news=$(find _src/dist-ysd/news -name index.html | wc -l)" >> _src/build-report.txt
           echo "bytes=$(du -sh _src/dist-ysd | cut -f1)" >> _src/build-report.txt
           echo "built_at=$(date -u +%FT%TZ)" >> _src/build-report.txt
           cat _src/build-report.txt
@@ -66,7 +76,8 @@ jobs:
             git push || true
           fi
 
-      - name: Push new URLs to IndexNow
+      # 数据提交：当天 10 篇新稿的中英文页面 + 首页/新闻栏目，推 IndexNow（Bing/Yandex/Seznam/Naver）
+      - name: Submit today's new URLs (IndexNow)
         continue-on-error: true
         run: python _src/tools_indexnow.py ysd.nhpwr.com
 
@@ -82,4 +93,5 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
