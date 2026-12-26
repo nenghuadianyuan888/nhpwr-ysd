@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="phero">
+  <div class="wrap phero-in">
+    <div class="phero-txt">
+      <nav class="crumb"><a href="/">首页</a><i>/</i><span>产品中心</span></nav>
+      <h1>直流远供设备产品中心：10 大类 · 100 系列 · 1000 型号</h1>
+      <p class="lede">局端远供电源、远端机、基站远供设备、高压直流远供、光电复合缆远供、RRU/AAU 拉远、隧道与矿用防爆、海岛边防、远供监控与配电——10 大类 100 系列 1000 个型号，按供电半径、末端容量与允许压降选型。{{ site.company.name }}提供 48 V–10 kV、100 W–200 kW 的全谱系远供产品。</p>
+      <div class="chips"><span>48 V–10 kV</span><span>100 W–200 kW</span><span>1000 MODELS</span><span>FAT REPORT</span></div>
+    </div>
+    <figure class="phero-fig"><img src="{{ hero_img }}" alt="直流远供产品"></figure>
+  </div>
+</section>
+<div class="wrap" style="padding:56px 0 80px">
+  {% for f in fams %}
+  <div style="margin-bottom:52px">
+    <div class="sec-hd" style="margin-bottom:24px">
+      <div><span class="eyebrow-s">{{ '%02d'|format(loop.index) }} / {{ f.n_products }} MODELS</span>
+        <h2 style="font-size:26px"><a href="/products/{{ f.id }}/">{{ f.name }}</a></h2></div>
+      <p style="color:#65717B">{{ f.desc }}</p>
+    </div>
+    <div class="pgrid">{% for p in f.preview %}{% include "_pcard.html" %}{% endfor %}</div>
+    <div style="margin-top:14px"><a class="lnk" style="color:#12A594" href="/products/{{ f.id }}/">进入 {{ f.name }}（{{ f.n_products }} 个型号）→</a></div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

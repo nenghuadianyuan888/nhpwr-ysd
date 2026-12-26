@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="phero">
+  <div class="wrap phero-in">
+    <div class="phero-txt">
+      <nav class="crumb"><a href="/">首页</a><i>/</i><span>应用案例</span></nav>
+      <h1>应用案例：20 个行业、1000 个远供与远距离供电交付现场</h1>
+      <p class="lede">从通信铁塔 18 km 的基站远供，到公路隧道 6 km 的照明送出；从矿山井下防爆远供，到海岛 30 km 的复合缆供电——每个案例都记录了供电半径、容量、配置与实测压降。</p>
+      <div class="chips"><span>20 INDUSTRIES</span><span>1000 CASES</span><span>2016–2025</span></div>
+    </div>
+    <figure class="phero-fig"><img src="{{ hero_img }}" alt="应用案例"></figure>
+  </div>
+</section>
+<div class="wrap" style="padding:48px 0 80px">
+  <div class="qnav" style="padding:0 0 26px">{% for i in inds %}<a href="/cases/{{ i.id }}/">{{ i.name }}</a>{% endfor %}</div>
+  <div class="cards3">
+    {% for c in cases %}<a class="acard" href="/cases/{{ c.industry }}/{{ c.slug }}/">
+      <span class="mono">{{ c.industry_name }} · {{ c.city }}</span><h3>{{ c.title }}</h3>
+      <p>容量 {{ c.power }} · 交付 {{ c.days }} 天 · {{ c.models[0][0] }}</p>
+      <div class="meta"><span>{{ c.year }}</span><span>查看详情 →</span></div></a>{% endfor %}
+  </div>
+  <div class="cta-band" style="margin-top:44px"><div><h2>想看同行业案例？</h2><p>按行业查看完整的工况、配置与运行数据。</p></div><a class="btn" href="/cases/">按行业浏览 →</a></div>
+</div>
+{% endblock %}

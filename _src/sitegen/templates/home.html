@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="hero-rail">{{ site.company.brand }} · REMOTE POWER FEEDING · JINAN</div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow mono">REMOTE POWER FEEDING / {{ site.main_kw }}</span>
+      <h1 class="home-h1">把电，送到<em>几公里</em>外的那台设备。</h1>
+      <p class="lede">{{ site.intro }}局端、线路、远端三段一起算，压降、线损、防雷与监控成套交付。</p>
+      <div class="hero-cta">
+        <a class="btn" href="/products/">浏览 1000 个型号 →</a>
+        <a class="btn ghost" href="/contact/">按距离要选型方案</a>
+      </div>
+      <div class="hero-kpi">
+        <div><b>48–10000 V</b><span>VOLTAGE</span></div>
+        <div><b>100 km</b><span>RADIUS</span></div>
+        <div><b>±1%</b><span>REGULATION</span></div>
+        <div><b>1000+</b><span>MODELS</span></div>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <div class="ring"></div>
+      <img src="{{ hero_img }}" alt="{{ site.main_kw }}机柜">
+    </figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="mono">PRODUCT MAP / 01</span><h2>十个产品大类，覆盖取电、送出与末端配电</h2></div>
+      <p>每个大类下设 10 个系列，每个系列 10 个型号，按电压、功率、距离与环境组合。</p>
+    </div>
+    <div class="bento">
+      {% for f in fams %}
+      <a href="/products/{{ f.id }}/">
+        <span class="no">{{ '%02d'|format(loop.index) }} / {{ f.n_products }} MODELS</span>
+        <h3>{{ f.name }}</h3>
+        <p>{{ f.desc }}</p>
+        <div class="tags">{% for s in f.subs[:3] %}<span>{{ s.short }}</span>{% endfor %}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="mono">HOW IT WORKS / 02</span><h2>一条线路的三段：升压、送出、降压</h2></div>
+      <p>远供不是换一台电源，而是把取电点、线路与末端当成一个系统来算。</p>
+    </div>
+    <div class="cards3">
+      <a class="acard" href="/products/{{ fams[0].id }}/">
+        <span class="mono">SEGMENT 01</span>
+        <h3>局端升压</h3>
+        <p>把机房 -48V 或 220V 交流升到 380～3000V 直流，配绝缘监测、线路保护与计量，功率 1～200 kW。</p>
+        <div class="meta"><span>局端远供电源</span><span>查看 →</span></div>
+      </a>
+      <a class="acard" href="/news/jisuan/">
+        <span class="mono">SEGMENT 02</span>
+        <h3>线路送出</h3>
+        <p>铜缆、光电复合缆或海缆，按允许压降 8% 反算截面；每 3～5 km 设分段箱，装断路器、防雷与绝缘监测。</p>
+        <div class="meta"><span>压降与线损计算</span><span>查看 →</span></div>
+      </a>
+      <a class="acard" href="/products/yuanduan/">
+        <span class="mono">SEGMENT 03</span>
+        <h3>远端降压</h3>
+        <p>宽压输入的远端机把线路电压降到 -48V、220V 或 380V，带防雷、远程复位与告警上报，无人值守可诊断。</p>
+        <div class="meta"><span>远端机</span><span>查看 →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="mono">SELECTED / 03</span><h2>常用机型</h2></div>
+      <a class="lnk" href="/products/">全部 1000 个型号 →</a>
+    </div>
+    <div class="pgrid">
+      {% for p in featured %}{% include "_pcard.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec dark2">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="mono">INDUSTRIES / 04</span><h2>按行业看供电距离与配置</h2></div>
+      <p>20 个行业的取电条件不同，远供方案在电压等级、防护与冗余上差别很大。</p>
+    </div>
+    <div class="inds" style="background:var(--line);border-color:var(--line)">
+      {% for i in inds %}
+      <a href="/cases/{{ i.id }}/" style="background:#0B1116"><b style="color:#fff">{{ i.name }}</b><span style="color:var(--txt-3)">{{ i.demand }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap band-in">
+  <div><b>1000+</b><span>MODELS</span></div>
+  <div><b>20</b><span>INDUSTRIES</span></div>
+  <div><b>48 h</b><span>SIZING SHEET</span></div>
+  <div><b>FAT</b><span>TEST REPORT</span></div>
+</div></section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="mono">CASES / 05</span><h2>现场交付</h2></div>
+      <a class="lnk" href="/cases/">1000 个案例 →</a>
+    </div>
+    <div class="cards3">
+      {% for c in cases %}
+      <a class="acard" href="{{ c.url }}">
+        <span class="mono">{{ c.industry_name }} · {{ c.year }}</span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.city }} · 容量 {{ c.power }} · {{ c.km }} km · 交付 {{ c.days }} 天</p>
+        <div class="meta"><span>{{ c.models[0][0] }}</span><span>查看详情 →</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="mono">KNOWLEDGE / 06</span><h2>新闻与新闻中心</h2></div>
+      <a class="lnk" href="/news/">1000 篇工程笔记 →</a>
+    </div>
+    <div class="cards3">
+      {% for a in arts %}
+      <a class="acard" href="{{ a.url }}">
+        <span class="mono">{{ a.type_name }}</span>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.family_name }} · 阅读 {{ a.views }}</p>
+        <div class="meta"><span>{{ a.topic }}</span><span>阅读 →</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>把距离和负荷发给我们，48 小时出选型与压降计算书</h2><p>供电半径、末端负载、取电方式与路由条件——四项信息即可启动计算。</p></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/contact/">提交需求</a><a class="btn ghost" href="tel:{{ site.tel }}">{{ site.tel }}</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
