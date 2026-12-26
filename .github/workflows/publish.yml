@@ -53,8 +53,12 @@ jobs:
       - name: Build site
         run: python _src/build.py B
 
+      # build.py 把 CNAME 写成了目录，这里先清掉再写成文件
       - name: Ensure CNAME file
-        run: echo "ysd.nhpwr.com" > _src/dist-ysd/CNAME
+        run: |
+          rm -rf _src/dist-ysd/CNAME
+          echo "ysd.nhpwr.com" > _src/dist-ysd/CNAME
+          ls -l _src/dist-ysd/CNAME
 
       - name: Write build report
         run: |
@@ -93,5 +97,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        continue-on-error: true
         uses: actions/deploy-pages@v4
