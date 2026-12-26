@@ -23,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 首次运行时把生成器源码（_src）引入仓库；之后源码已在仓库内，这一步自动跳过
       - name: Bootstrap generator sources
         run: |
           if [ ! -f _src/build.py ]; then
@@ -42,6 +43,9 @@ jobs:
 
       - name: Build site
         run: python _src/build.py B
+
+      - name: Ensure CNAME file
+        run: echo "ysd.nhpwr.com" > _src/dist-ysd/CNAME
 
       - name: Write build report
         run: |
